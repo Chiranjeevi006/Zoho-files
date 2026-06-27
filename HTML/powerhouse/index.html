@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hover Fire Button</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Gradient movement */
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 50% 100%; }
+      100% { background-position: 100% 0%; }
+    }
+
+    /* Default: black */
+    .hover-gradient {
+      background: black;
+      transition: background 1s ease;
+    }
+
+    /* On hover: show gradient + animate */
+    .hover-gradient {
+      background: linear-gradient(
+        50deg,
+        #000 0%,
+        #52B4BC 30%,   /* 50% teal */
+        #3D528C 70%,   /* 30% indigo */
+        #B83CCD 90%   /* 20% magenta */
+       
+      );
+      background-size: 300% 300%;
+      animation: gradientShift 8s ease-in-out infinite;
+    }
+
+    /* Fire slide from left */
+    @keyframes fireSlide {
+      0%   { opacity: 0; transform: translateX(-30px) scale(0.5); }
+      60%  { opacity: 1; transform: translateX(5px) scale(1.2); }
+      100% { opacity: 1; transform: translateX(0) scale(1); }
+    }
+    .group .fire {
+      display: inline-block;
+      animation: fireSlide 0.6s forwards;
+    }
+
+    /* Violet outlined fire */
+    .fire {
+      color: transparent;
+      -webkit-text-stroke: 1.5px violet;
+      text-shadow: 0 0 6px violet;
+      display: none;
+      margin-right: 6px;
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center h-screen bg-black">
+
+  <button class="group relative px-8 py-4 rounded-full text-white font-semibold 
+                 transition-all duration-500 transform hover:scale-110 shadow-lg 
+                 hover-gradient overflow-hidden flex items-center justify-center">
+
+    <span class="flex items-center">
+      <span class="fire">🔥</span>
+      <span>Want to see some magic?</span>
+    </span>
+
+  </button>
+
+</body>
+</html>

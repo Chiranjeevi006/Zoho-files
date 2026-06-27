@@ -1,0 +1,5 @@
+public class LongestSubArrayOne{
+	public int longestSubarray(int[] arr){
+			
+	}
+}

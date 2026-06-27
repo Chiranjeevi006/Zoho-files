@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=h2, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>To go back</h2>
+    <a href="/my.html" target="_blank">click</a>
+    <br>
+    <label for="h">ENTER</label>
+    <input type="password" id="h" placeholder="number" required>
+    <button onclick="nam()">enter</button>
+    <div id="i">
+
+    </div>
+
+</body>
+<script>
+    function nam(){
+        let num=document.getElementById("h").value
+        if(num===""){
+            //num.value=""
+            h.placeholder="This field is mandatory"
+            h.focus();
+            return;
+        }
+       // else{
+            document.getElementById("i").innerHTML="hii "+num
+       // }
+       
+    }
+</script>
+</html>

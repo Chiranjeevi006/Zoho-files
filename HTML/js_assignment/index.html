@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alien Immigration Portal</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #eef2f7;
+      padding: 40px;
+    }
+    .container {
+      max-width: 700px;
+      margin: auto;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      padding: 25px 40px;
+    }
+    h1 {
+      text-align: center;
+      color: #3b3b98;
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+    input[type="checkbox"] {
+      width: auto;
+    }
+    .error {
+      color: #e74c3c;
+      font-size: 13px;
+      margin-top: 3px;
+    }
+    .success {
+      color: #2ecc71;
+      font-size: 13px;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 16px;
+      background-color: #3b3b98;
+      color: white;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:disabled {
+      background-color: #ccc;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>👽 Alien Immigration Portal</h1>
+    <form id="alienForm" >
+      <label for="planetName" required>Planet Name </label>
+      <input type="text" id="planetName" placeholder="e.g. Xebulon5" />
+      <div id="planetNameError" class="error"></div>
+
+      <label for="antennaCount" required>Antenna Count </label>
+      <input type="number" id="antennaCount" placeholder="even number only" />
+      <div id="antennaCountError" class="error"></div>
+
+      <label for="alienId" required>Alien ID </label>
+      <input type="text" id="alienId" placeholder="ZOR-XY_9999@UFO" />
+      <div id="alienIdError" class="error"></div>
+
+      <label for="favoritePhrase">Favorite Human Phrase *</label>
+      <input type="text" id="favoritePhrase" placeholder="e.g. Hello, world! or 👽👋" />
+      <div id="favoritePhraseError" class="error"></div>
+
+      <label for="landingDate">Landing Date *</label>
+      <input type="date" id="landingDate" />
+      <div id="landingDateError" class="error"></div>
+
+      <label for="shipReg">Spaceship Registration *</label>
+      <input type="text" id="shipReg" placeholder="Include digits — last is checksum" />
+      <div id="shipRegError" class="error"></div>
+
+      <label for="gravityTolerance" >Gravity Tolerance (0–20g)</label>
+      <input type="range" id="gravityTolerance" min="0" max="20" value="1" />
+      <span id="gravityValue">1 g</span>
+
+      <label for="commFreq">Communication Frequency (MHz) *</label>
+      <input type="number" id="commFreq" placeholder="e.g. 2400" />
+      <div id="commFreqError" class="error"></div>
+
+      <label for="bio">Bio (optional)</label>
+      <textarea id="bio" rows="3" placeholder="Tell us about your species..."></textarea>
+      <div id="bioError" class="error"></div>
+
+      <label>
+        <input type="checkbox" id="isHostile" />
+        I come in peace (uncheck if hostile)
+      </label>
+
+      <label>
+        <input type="checkbox" id="consent" />
+        I agree to Earth's visitation terms *
+      </label>
+      <div id="consentError" class="error"></div>
+
+      <button type="submit">Register Arrival</button>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById('alienForm');
+    const planetName = document.getElementById('planetName');
+    const antennaCount = document.getElementById('antennaCount');
+    const alienId = document.getElementById('alienId');
+    const favoritePhrase = document.getElementById('favoritePhrase');
+    const landingDate = document.getElementById('landingDate');
+    const shipReg = document.getElementById('shipReg');
+    const gravityTolerance = document.getElementById('gravityTolerance');
+    const commFreq = document.getElementById('commFreq');
+    const bio = document.getElementById('bio');
+    const consent = document.getElementById('consent');
+
+    const gravityValue = document.getElementById('gravityValue');
+
+    gravityTolerance.addEventListener('input', () => {
+      gravityValue.textContent = `${gravityTolerance.value} g`;
+    });
+
+    function validate() {
+      let valid = true;
+
+      // Planet Name: at least one vowel & one digit
+      const planetRegex = /^(?=.*[AEIOUaeiou])(?=.*\\d)[\\w\\- ]+$/;
+      if (!planetName.value.match(planetRegex)) {
+        showError('planetName', 'Must contain at least one vowel and one digit.');
+        valid = false;
+      } else hideError('planetName');
+
+      // Antenna count: even number only
+      const num = parseInt(antennaCount.value);
+      if (isNaN(num) || num % 2 !== 0) {
+        showError('antennaCount', 'Only even numbers allowed.');
+        valid = false;
+      } else hideError('antennaCount');
+
+      // Alien ID: AAA-BB_9999@UFO
+      const alienIdRegex = /^[A-Z]{3}-[A-Z]{2}_[0-9]{4}@UFO$/;
+      if (!alienId.value.match(alienIdRegex)) {
+        showError('alienId', 'Format: ZOR-XY_9999@UFO');
+        valid = false;
+      } else hideError('alienId');
+
+      // Favorite phrase: must contain emoji or punctuation
+      const emojiOrPunct = /[\\p{P}\\p{Extended_Pictographic}]/u;
+      if (!emojiOrPunct.test(favoritePhrase.value)) {
+        showError('favoritePhrase', 'Include at least one emoji or punctuation.');
+        valid = false;
+      } else hideError('favoritePhrase');
+
+      // Landing date: not in the past
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const land = new Date(landingDate.value);
+      if (!landingDate.value || land < today) {
+        showError('landingDate', 'Landing Date cannot be in the past.');
+        valid = false;
+      } else hideError('landingDate');
+
+      // Ship registration checksum
+      const digits = shipReg.value.replace(/\\D/g, '');
+      if (digits.length < 2) {
+        showError('shipReg', 'Invalid ship registration checksum.');
+        valid = false;
+      } else {
+        const checksum = parseInt(digits.slice(-1));
+        const sum = digits.slice(0, -1).split('').reduce((a, b) => a + parseInt(b), 0);
+        if (checksum !== sum % 10) {
+          showError('shipReg', 'Invalid ship registration checksum.');
+          valid = false;
+        } else hideError('shipReg');
+      }
+
+      // Communication frequency: 1000–9999 MHz
+      const freq = parseFloat(commFreq.value);
+      if (isNaN(freq) || freq < 1000 || freq > 9999) {
+        showError('commFreq', 'Frequency must be between 1000–9999 MHz.');
+        valid = false;
+      } else hideError('commFreq');
+
+      // Bio length
+      if (bio.value.length > 500) {
+        showError('bio', 'Bio cannot exceed 500 characters.');
+        valid = false;
+      } else hideError('bio');
+
+      // Consent checkbox
+      if (!consent.checked) {
+        showError('consent', 'You must agree to the terms.');
+        valid = false;
+      } else hideError('consent');
+
+      return valid;
+    }
+
+    function showError(field, msg) {
+      document.getElementById(field + 'Error').textContent = msg;
+    }
+
+    function hideError(field) {
+      document.getElementById(field + 'Error').textContent = '';
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (validate()) {
+        const payload = {
+          planetName: planetName.value,
+          antennaCount: antennaCount.value,
+          alienId: alienId.value,
+          favoritePhrase: favoritePhrase.value,
+          landingDate: landingDate.value,
+          shipReg: shipReg.value,
+          gravityTolerance: gravityTolerance.value,
+          commFreq: commFreq.value,
+          bio: bio.value,
+          consent: consent.checked,
+          timestamp: new Date().toISOString(),
+        };
+        alert('✅ Registration successful! Check console for data.');
+        console.log(payload);
+        form.reset();
+        gravityValue.textContent = '1 g';
+      }
+    });
+  </script>  
+</body>
+</html>

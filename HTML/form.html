@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hover Fire Button</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Gradient animation */
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .animate-gradient {
+            background-size: 300% 300%;
+            animation: gradientShift 6s ease infinite;
+        }
+
+        /* Fire slide-in + glow */
+        @keyframes fireSlide {
+            0% {
+                opacity: 0;
+                transform: translateX(-20px) scale(0.5);
+                filter: grayscale(100%);
+            }
+
+            60% {
+                opacity: 1;
+                transform: translateX(5px) scale(1.2);
+                filter: grayscale(0%) drop-shadow(0 0 8px orange);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+                filter: grayscale(0%) drop-shadow(0 0 12px red);
+            }
+        }
+
+        .group:hover .fire {
+            animation: fireSlide 0.8s forwards;
+        }
+    </style>
+</head>
+
+<body class="flex items-center justify-center h-screen bg-black">
+
+    <button class="group relative px-8 py-4 rounded-full text-white font-semibold 
+    transition-all duration-300 transform hover:scale-110 shadow-lg 
+    animate-gradient bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 
+    overflow-hidden flex items-center justify-center space-x-2">
+        <span class="flex items-center space-x-2">
+            <span class="fire opacity-0">🔥</span>
+            <span>Want to see some magic?</span>
+        </span>
+    </button>
+
+</body>
+
+</html>
